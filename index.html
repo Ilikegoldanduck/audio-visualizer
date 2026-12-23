@@ -7,6 +7,9 @@
                 background-color: black;
                 color: white;
             }
+            body, html {
+                overflow: hidden;
+            }
         </style>
         <meta charset="UTF-8">
         <title>Audio Visualizer</title>
@@ -67,7 +70,7 @@
                     ctx.beginPath();
 
                     ctx.arc(
-                        (canvas.width / 2) + i * 3 * barWidth + (2 * barWidth),
+                        (canvas.width / 4) + i * 3 * barWidth + (2 * barWidth),
                         canvas.height / 2,
                         height,
                         0,
@@ -79,6 +82,13 @@
                 requestAnimationFrame(draw);
             }
 
+            function resizeCanvas() {
+                canvas.width = document.documentElement.clientWidth;
+                canvas.height = document.documentElement.clientHeight;
+            }
+
+            window.addEventListener("resize", resizeCanvas);
+            resizeCanvas();
         </script>
     </body>
 </html>
