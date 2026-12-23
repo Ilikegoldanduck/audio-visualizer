@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="eng">
+
     <head>
+        <style>
+            body {
+                background-color: black;
+                color: white;
+            }
+        </style>
         <meta charset="UTF-8">
         <title>Audio Visualizer</title>
     </head>
@@ -60,9 +67,9 @@
                     ctx.beginPath();
 
                     ctx.arc(
-                        i * 3 * barWidth + (2 * barWidth),
+                        (canvas.width / 2) + i * 3 * barWidth + (2 * barWidth),
                         canvas.height / 2,
-                        Math.log(height + 1),
+                        height,
                         0,
                         2 * Math.PI
                     );
